@@ -1,56 +1,42 @@
-# LLSchat
+# LLSchat — Developer Documentation
 
-**LLSchat is a real-time web chat application I built from scratch** — a software development project by [yuse1-0256](https://github.com/yuse1-0256).
+Documentation repository for **LLSchat**, a real-time chat application designed,
+built and operated from scratch by [yuse1-0256](https://github.com/yuse1-0256).
 
-- **Live app / demo:** https://llschat.saiga-leaffish.ts.net/
-- **Developer page:** https://yuse1-0256.github.io/llschat/
-- **Developer:** yuse1-0256 (GitHub)
+- **Live app:** https://llschat.sitey.my/
+- **Developer documentation:** https://yuse1-0256.github.io/llschat/
 
 ## About the software
 
 LLSchat is an anonymous, room-based real-time chat / bulletin-board web app.
-Anyone can open it in a browser, join a room, and post in real time.
-I designed, wrote, and operate the whole thing myself: the server, the
-client UI, moderation tooling, and the deployment.
+Anyone can open it in a browser, join a room and post in real time — no account
+required. The whole system (server, client UI, moderation tooling, deployment)
+is written and operated by one developer as a non-commercial personal project.
 
 ## Tech stack
 
-- **Runtime:** Node.js
+- **Runtime:** Node.js (single process)
 - **Server:** Express + Node `http` server
 - **Real-time transport:** Socket.IO (WebSocket)
-- **Client:** Vanilla HTML / CSS / JavaScript (no framework), mobile-first UI
-- **Storage:** JSON files on the server (posts, rooms, stats, accounts)
-- **Hosting:** Self-hosted on my own PC, published via Tailscale Funnel
-- **Security:** scrypt-hashed admin password, HttpOnly session cookies,
-  sandboxed iframes for user JavaScript embeds, server-side image
-  validation and metadata stripping
+- **Client:** Vanilla HTML / CSS / JavaScript, mobile-first, Service Worker
+  for offline support
+- **Storage:** JSON files + `uploads/` for image/audio attachments
+- **Hosting:** Self-hosted PC, published via Tailscale Funnel behind a
+  Cloudflare Pages proxy
 
-## Features I implemented
+## What this repository contains
 
-- Real-time rooms: public, password-protected, and private rooms
-- Room search with multiple sort orders (popularity, trending, occupants, relevance)
-- Image posting with client-side compression; animated GIF support
-- YouTube embeds and sandboxed JavaScript embeds (mini-games can run in a post)
-- Admin login, moderation commands, scheduled admin notices
-- Room rules, moderators, creator transfer, ID transfer / email recovery
-- Likes, typing indicators, pinned rooms, per-room statistics
-  (peak concurrent users, post counts, storage size)
-- 10,000-character posts, mobile-optimized interface
+This repository hosts the project's developer documentation page (architecture,
+API reference summary, engineering notes and changelog) via GitHub Pages.
+The application source code itself is not published here.
 
-## Development notes
+## Recent development
 
-This repository contains the project's developer / documentation page
-only. The application source code itself is not published here.
+- 2026-12-25 — Post menu, room-number direct entry only, sized-text wrapping
+- 2026-12-24 — Music posting, rich-text editor, offline attachment queue
+- 2026-12-22 — Pinned posts, lightweight/offline mode
+- 2026-12-19 — Image posting, YouTube/JavaScript embeds, scheduled notices
+- 2026-12-18 — Room numbers, admin login/commands, ID transfer, moderators
+- 2026-12-16 — Room search sorting
 
-LLSchat is actively developed: features above were added iteratively,
-with adversarial debugging (rapid tapping, edge-case inputs, injection
-attempts) before each release.
-
-## 日本語
-
-LLSchatは、自分で一から作ったリアルタイムチャットWebアプリです。
-Node.js + Express + Socket.IO で動作し、部屋ごとのチャット、画像投稿、
-YouTube / JavaScript埋め込み、管理者機能などを実装しています。
-
-- 本体: https://llschat.saiga-leaffish.ts.net/
-- 開発者: https://github.com/yuse1-0256
+See the documentation page for the full changelog and API summary.

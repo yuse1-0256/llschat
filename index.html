@@ -3,76 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLSchat — a real-time chat app built by yuse1-0256</title>
-<meta name="description" content="LLSchat is a real-time web chat application built from scratch with Node.js, Express and Socket.IO by developer yuse1-0256.">
+<title>LLSchat Developer Documentation — real-time chat software by yuse1-0256</title>
+<meta name="description" content="Developer documentation for LLSchat, a real-time chat application built from scratch with Node.js, Express and Socket.IO: architecture, API reference, changelog and development notes.">
 <style>
-  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#0f172a;color:#e2e8f0;line-height:1.65}
-  main{max-width:760px;margin:0 auto;padding:48px 20px 72px}
-  h1{font-size:2.6rem;margin:0 0 4px}
-  .tag{color:#94a3b8;margin:0 0 28px}
-  h2{margin-top:36px;border-bottom:1px solid #1e293b;padding-bottom:6px}
+  :root{color-scheme:dark}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#0f172a;color:#e2e8f0;line-height:1.7}
+  main{max-width:820px;margin:0 auto;padding:48px 20px 72px}
+  h1{font-size:2.4rem;margin:0 0 4px}
+  .tag{color:#94a3b8;margin:0 0 24px}
+  h2{margin-top:40px;border-bottom:1px solid #1e293b;padding-bottom:6px}
+  h3{margin-top:26px}
   a{color:#38bdf8}
-  .cta{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;
-       padding:12px 22px;border-radius:10px;margin:8px 10px 8px 0}
+  .cta{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;margin:8px 10px 8px 0}
   .cta.alt{background:#1e293b;color:#e2e8f0}
-  code{background:#1e293b;padding:2px 6px;border-radius:6px}
+  code{background:#1e293b;padding:2px 6px;border-radius:6px;font-size:.92em}
+  pre{background:#020617;border:1px solid #1e293b;border-radius:10px;padding:14px 16px;overflow-x:auto}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:12px 0}
+  th,td{border:1px solid #1e293b;padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#1e293b}
   ul{padding-left:22px}
+  .note{background:#111c33;border-left:4px solid #2563eb;padding:12px 16px;border-radius:0 10px 10px 0}
   footer{margin-top:48px;color:#64748b;font-size:.9rem}
 </style>
 </head>
 <body>
 <main>
-  <h1>LLSchat</h1>
-  <p class="tag">A real-time web chat application, designed and built from scratch
-     by developer <a href="https://github.com/yuse1-0256">yuse1-0256</a>.</p>
+  <h1>LLSchat — Developer Documentation</h1>
+  <p class="tag">Documentation and development notes for a real-time chat application
+     designed, built and operated from scratch by developer
+     <a href="https://github.com/yuse1-0256">yuse1-0256</a>.</p>
 
-  <a class="cta" href="https://llschat.saiga-leaffish.ts.net/">Launch the live app</a>
+  <a class="cta" href="https://llschat.sitey.my/">Launch the live app</a>
   <a class="cta alt" href="https://github.com/yuse1-0256/llschat">Project repository</a>
 
-  <h2>About this software project</h2>
-  <p>LLSchat is an anonymous, room-based real-time chat / bulletin-board web app.
-     Anyone can open it in a browser, join a room, and post in real time.
-     I wrote and operate the whole system myself: the server, the client UI,
-     moderation tooling, and the deployment.</p>
+  <p class="note">This page is the project's developer documentation: architecture,
+     API reference, changelog and engineering notes. The chat application itself
+     runs at the live link above; this site documents how it is built.</p>
 
-  <h2>Tech stack</h2>
+  <h2>About the project</h2>
+  <p>LLSchat is an anonymous, room-based real-time chat / bulletin-board web
+     application. Anyone can open it in a browser, join a room and post in real
+     time — no account required. I wrote and operate the whole system myself:
+     the server, the client UI, the moderation tooling and the deployment.
+     It is a non-commercial personal software project, developed in the open
+     with a public changelog below.</p>
+
+  <h2>Architecture</h2>
+  <pre><code>Browser (vanilla HTML/CSS/JS, mobile-first)
+   │  HTTPS + WebSocket (Socket.IO)
+   ▼
+Cloudflare Pages proxy  ──►  Tailscale Funnel  ──►  Self-hosted PC
+                                                        │
+                                              Node.js (Express + http)
+                                              Socket.IO real-time layer
+                                              JSON-file storage
+                                              uploads/ (images, audio)</code></pre>
   <ul>
-    <li><strong>Runtime:</strong> Node.js</li>
-    <li><strong>Server:</strong> Express + Node <code>http</code> server</li>
-    <li><strong>Real-time transport:</strong> Socket.IO (WebSocket)</li>
-    <li><strong>Client:</strong> Vanilla HTML / CSS / JavaScript, mobile-first UI</li>
-    <li><strong>Storage:</strong> JSON files on the server (posts, rooms, stats, accounts)</li>
-    <li><strong>Hosting:</strong> Self-hosted on my own PC, published via Tailscale Funnel</li>
-    <li><strong>Security:</strong> scrypt-hashed admin password, HttpOnly session cookies,
-        sandboxed iframes for user JavaScript embeds, server-side image validation
-        and metadata stripping</li>
+    <li><strong>Runtime:</strong> Node.js, single process</li>
+    <li><strong>Server:</strong> Express on Node's <code>http</code> server (port 3000)</li>
+    <li><strong>Real-time transport:</strong> Socket.IO (WebSocket with polling fallback)</li>
+    <li><strong>Client:</strong> Vanilla HTML / CSS / JavaScript, no framework,
+        contenteditable rich-text editor, Service Worker for offline support</li>
+    <li><strong>Storage:</strong> JSON files (posts, rooms, stats, accounts) plus an
+        <code>uploads/</code> directory for image/audio attachments</li>
+    <li><strong>Hosting:</strong> Self-hosted on my own PC, published through
+        Tailscale Funnel behind a Cloudflare Pages proxy so the public URL
+        never changes</li>
   </ul>
 
-  <h2>Features I implemented</h2>
+  <h2>API reference (summary)</h2>
+  <p>The client talks to the server over a small HTTP API plus Socket.IO events.
+     Selected endpoints:</p>
+  <table>
+    <tr><th>Endpoint</th><th>Purpose</th></tr>
+    <tr><td><code>GET /api/rooms</code></td>
+        <td>Room list with search and sort orders (popularity, trending 7/30 days,
+            current occupants, relevance). Private rooms never appear in search;
+            they are reachable only by direct room-number entry.</td></tr>
+    <tr><td><code>POST /api/upload</code></td>
+        <td>Image upload. Server validates content type by magic bytes, strips
+            GPS metadata while preserving other EXIF, enforces size limits.</td></tr>
+    <tr><td><code>POST /api/upload-audio</code></td>
+        <td>Music upload (MP3/M4A/Ogg/WAV/FLAC/AAC). Files over 10&nbsp;MB are
+            compressed client-side to Opus before upload; tags are preserved.</td></tr>
+    <tr><td><code>GET /api/stats</code></td>
+        <td>Operator-only statistics (key-protected): active users, recent posts,
+            per-room visitor counts.</td></tr>
+    <tr><td><code>DELETE /api/posts/:id</code></td>
+        <td>Operator-only post deletion (key-protected), with attachment cleanup.</td></tr>
+  </table>
+  <p>Real-time behaviour (posting, likes, typing indicators, pinned posts,
+     room occupancy) is delivered over Socket.IO events, with client-side
+     offline queuing: posts, likes and attachments made while offline are
+     stored on-device and sent automatically on reconnect, deduplicated by
+     client-generated IDs.</p>
+
+  <h2>Features implemented</h2>
   <ul>
-    <li>Real-time rooms: public, password-protected, and private rooms</li>
-    <li>Room search with multiple sort orders (popularity, trending, occupants, relevance)</li>
-    <li>Image posting with client-side compression; animated GIF support</li>
-    <li>YouTube embeds and sandboxed JavaScript embeds — mini-games can run inside a post</li>
-    <li>Admin login, moderation commands, scheduled admin notices</li>
-    <li>Room rules, moderators, creator transfer, ID transfer / email recovery</li>
-    <li>Likes, typing indicators, pinned rooms, per-room statistics
+    <li>Real-time rooms: public, password-protected and private rooms,
+        each with a random room number used for direct entry</li>
+    <li>Rich-text posting: bold / strikethrough / underline / colour /
+        text size 1–300px (usable for ASCII art), selection-based and
+        toggle-typing modes, formatting visible inside the editor</li>
+    <li>Image posting with client-side compression (animated GIF preserved),
+        music-file posting, and a built-in illustration tool</li>
+    <li>YouTube embeds and sandboxed JavaScript embeds — mini-games can run
+        inside a post (iframe <code>sandbox="allow-scripts"</code> only)</li>
+    <li>Room rules editable by creator/moderators/admins, moderator invites,
+        creator transfer, ID transfer and email-based recovery</li>
+    <li>Admin login with graduated lockout, moderation commands
+        (<code>/kick</code>, <code>/unban</code>, <code>/maint</code>, …),
+        scheduled admin notices</li>
+    <li>Pinned rooms and pinned posts, typing indicators, per-room statistics
         (peak concurrent users, post counts, storage size)</li>
-    <li>10,000-character posts, mobile-optimized interface</li>
+    <li>10,000-character posts, unlimited likes, offline posting queue</li>
   </ul>
 
-  <h2>Development</h2>
-  <p>LLSchat is actively developed. Each release goes through adversarial
-     debugging — rapid tapping, edge-case inputs, and injection attempts —
-     before it ships. This page and the linked repository document the
-     project; the application source code itself is not published.</p>
+  <h2>Engineering notes</h2>
+  <h3>Performance</h3>
+  <p>The client is kept deliberately light: first load was reduced from
+     ~104&nbsp;KB to ~59&nbsp;KB (brotli, −43%) through minification, deferred
+     loading and a Service Worker cache, so repeat visits transfer almost
+     nothing and the page opens offline.</p>
+  <h3>Security</h3>
+  <ul>
+    <li>Admin password stored as a scrypt hash; HttpOnly, SameSite=Strict
+        session cookies; graduated login lockout</li>
+    <li>User JavaScript runs only in sandboxed iframes, per-room opt-in,
+        never in the main room</li>
+    <li>Uploads validated server-side by content, not extension; GPS
+        metadata removed from images; attachment spam throttling</li>
+    <li>Weekly automated security/bug inspection with findings tracked
+        and fixed in the open changelog</li>
+  </ul>
+  <h3>Testing</h3>
+  <p>Each release goes through adversarial debugging — rapid tapping,
+     edge-case inputs, injection attempts, offline/online transitions —
+     with automated browser tests covering posting, formatting, uploads
+     and moderation flows before it ships.</p>
+
+  <h2>Changelog (recent)</h2>
+  <ul>
+    <li><strong>2026-12-25</strong> — Post menu (copy / details / size) on the
+        ⋯ button and right-click; room-number search removed from the room
+        list (direct entry only); text wrapping for sized text; selection
+        formatting fix on touch devices</li>
+    <li><strong>2026-12-24</strong> — Music-file posting; rich-text editor
+        (colour palette, text size, illustration tool); metadata preservation
+        for attachments; offline attachment queue</li>
+    <li><strong>2026-12-23</strong> — Public URL moved behind a proxy so the
+        address never changes; new short entrance opened</li>
+    <li><strong>2026-12-22</strong> — Pinned posts; lightweight/offline mode
+        (offline posting and likes, Service Worker)</li>
+    <li><strong>2026-12-19</strong> — Image posting, YouTube/JavaScript embeds,
+        scheduled admin notices, pinned rooms</li>
+    <li><strong>2026-12-18</strong> — Room numbers, admin login and commands,
+        ID transfer, moderators</li>
+    <li><strong>2026-12-16</strong> — Room search sorting (popularity /
+        trending / occupants / relevance)</li>
+  </ul>
 
   <h2>日本語</h2>
-  <p>LLSchatは、自分で一から作ったリアルタイムチャットWebアプリです。
-     Node.js + Express + Socket.IO で動作し、部屋ごとのチャット、画像投稿、
-     YouTube / JavaScript埋め込み、管理者機能などを実装しています。</p>
+  <p>LLSchatは、自分で一から設計・開発・運用しているリアルタイムチャット
+     Webアプリです。Node.js + Express + Socket.IO で動作し、部屋ごとの
+     チャット、画像・音楽投稿、文字装飾、YouTube / JavaScript埋め込み、
+     管理者・モデレーター機能、オフライン投稿などを実装しています。
+     このページはその開発者向けドキュメントです。</p>
 
-  <footer>Built and maintained by <a href="https://github.com/yuse1-0256">yuse1-0256</a>.</footer>
+  <footer>Built and maintained by
+    <a href="https://github.com/yuse1-0256">yuse1-0256</a>.
+    Non-commercial personal software project.</footer>
 </main>
 </body>
 </html>
