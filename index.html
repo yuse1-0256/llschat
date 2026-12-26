@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLSchat Developer Documentation — real-time chat software by yuse1-0256</title>
-<meta name="description" content="Developer documentation for LLSchat, a real-time chat application built from scratch with Node.js, Express and Socket.IO: architecture, API reference, changelog and development notes.">
+<title>yuse1-0256 — Developer Portfolio (LLSchat)</title>
+<meta name="description" content="Developer portfolio of yuse1-0256, featuring LLSchat, a real-time chat application built from scratch with Node.js, Express and Socket.IO: architecture, API reference, changelog and development notes.">
 <style>
   :root{color-scheme:dark}
   body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#0f172a;color:#e2e8f0;line-height:1.7}
@@ -29,19 +29,39 @@
 </head>
 <body>
 <main>
-  <h1>LLSchat — Developer Documentation</h1>
-  <p class="tag">Documentation and development notes for a real-time chat application
-     designed, built and operated from scratch by developer
-     <a href="https://github.com/yuse1-0256">yuse1-0256</a>.</p>
+  <h1>yuse1-0256 — Developer Portfolio</h1>
+  <p class="tag">Portfolio of developer
+     <a href="https://github.com/yuse1-0256">yuse1-0256</a>, featuring my flagship
+     software project <strong>LLSchat</strong> — a real-time chat application I
+     designed, built and operate from scratch.</p>
 
-  <a class="cta" href="https://llschat.sitey.my/">Launch the live app</a>
+  <a class="cta" href="https://github.com/yuse1-0256">GitHub profile</a>
   <a class="cta alt" href="https://github.com/yuse1-0256/llschat">Project repository</a>
+  <a class="cta alt" href="https://llschat.sitey.my/">Live demo of my software</a>
 
-  <p class="note">This page is the project's developer documentation: architecture,
-     API reference, changelog and engineering notes. The chat application itself
-     runs at the live link above; this site documents how it is built.</p>
+  <p class="note">This is my developer portfolio site. Below I present my work:
+     the software I build, the technologies I use, the architecture and API of
+     my main project, and a public development changelog. The live demo link
+     is there so reviewers can see the software running; this portfolio page
+     itself is the website.</p>
 
-  <h2>About the project</h2>
+  <h2>About the developer</h2>
+  <p>I am a software developer who builds and operates web applications end to
+     end: server, real-time transport, client UI, moderation tooling and
+     deployment. My main project, LLSchat, is developed continuously with a
+     public changelog (below) and weekly security/bug inspections. I focus on
+     lightweight, fast, framework-free front ends and on real-time systems
+     that keep working offline.</p>
+  <ul>
+    <li><strong>Languages:</strong> JavaScript (Node.js and browser), HTML, CSS</li>
+    <li><strong>Server:</strong> Node.js, Express, Socket.IO (WebSocket)</li>
+    <li><strong>Client:</strong> Vanilla JS, contenteditable rich-text editing,
+        Service Workers, offline-first queues</li>
+    <li><strong>Operations:</strong> Self-hosting, reverse proxies, DNS,
+        performance tuning, security hardening</li>
+  </ul>
+
+  <h2>Featured project: LLSchat</h2>
   <p>LLSchat is an anonymous, room-based real-time chat / bulletin-board web
      application. Anyone can open it in a browser, join a room and post in real
      time — no account required. I wrote and operate the whole system myself:
@@ -143,8 +163,12 @@ Cloudflare Pages proxy  ──►  Tailscale Funnel  ──►  Self-hosted PC
      with automated browser tests covering posting, formatting, uploads
      and moderation flows before it ships.</p>
 
-  <h2>Changelog (recent)</h2>
+  <h2>Development log (recent)</h2>
   <ul>
+    <li><strong>2026-12-26</strong> — Desired room numbers at creation, custom
+        display IDs, quote replies, synchronized YouTube watching inside a
+        room; parallel/early post fetching made post display noticeably
+        faster</li>
     <li><strong>2026-12-25</strong> — Post menu (copy / details / size) on the
         ⋯ button and right-click; room-number search removed from the room
         list (direct entry only); text wrapping for sized text; selection
@@ -169,11 +193,12 @@ Cloudflare Pages proxy  ──►  Tailscale Funnel  ──►  Self-hosted PC
      Webアプリです。Node.js + Express + Socket.IO で動作し、部屋ごとの
      チャット、画像・音楽投稿、文字装飾、YouTube / JavaScript埋め込み、
      管理者・モデレーター機能、オフライン投稿などを実装しています。
-     このページはその開発者向けドキュメントです。</p>
+     このページは開発者 yuse1-0256 のポートフォリオで、代表作LLSchatの
+     設計・API・開発記録を紹介しています。</p>
 
-  <footer>Built and maintained by
+  <footer>Developer portfolio of
     <a href="https://github.com/yuse1-0256">yuse1-0256</a>.
-    Non-commercial personal software project.</footer>
+    Non-commercial personal software development.</footer>
 </main>
 </body>
 </html>

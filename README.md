@@ -1,17 +1,27 @@
-# LLSchat — Developer Documentation
+# yuse1-0256 — Developer Portfolio (LLSchat)
 
-Documentation repository for **LLSchat**, a real-time chat application designed,
-built and operated from scratch by [yuse1-0256](https://github.com/yuse1-0256).
+Developer portfolio of [yuse1-0256](https://github.com/yuse1-0256), featuring
+**LLSchat**, a real-time chat application designed, built and operated from
+scratch by one developer.
 
-- **Live app:** https://llschat.sitey.my/
-- **Developer documentation:** https://yuse1-0256.github.io/llschat/
+- **Portfolio site:** https://yuse1-0256.github.io/llschat/
+- **Live demo of the software:** https://llschat.sitey.my/
 
-## About the software
+## About the developer
+
+I build and operate web applications end to end: server, real-time transport,
+client UI, moderation tooling and deployment. Skills: JavaScript (Node.js and
+browser), HTML/CSS, Express, Socket.IO, Service Workers / offline-first
+clients, self-hosting, DNS and reverse proxies, performance tuning and
+security hardening.
+
+## Featured project: LLSchat
 
 LLSchat is an anonymous, room-based real-time chat / bulletin-board web app.
-Anyone can open it in a browser, join a room and post in real time — no account
-required. The whole system (server, client UI, moderation tooling, deployment)
-is written and operated by one developer as a non-commercial personal project.
+Anyone can open it in a browser, join a room and post in real time — no
+account required. The whole system is written and operated by me as a
+non-commercial personal software project, developed continuously with a
+public development log on the portfolio page.
 
 ## Tech stack
 
@@ -26,12 +36,15 @@ is written and operated by one developer as a non-commercial personal project.
 
 ## What this repository contains
 
-This repository hosts the project's developer documentation page (architecture,
-API reference summary, engineering notes and changelog) via GitHub Pages.
-The application source code itself is not published here.
+This repository hosts my developer portfolio page (about the developer,
+skills, featured project architecture, API reference summary, engineering
+notes and development log) via GitHub Pages. The application source code
+itself is not published here.
 
 ## Recent development
 
+- 2026-12-26 — Desired room numbers, custom display IDs, quote replies,
+  synchronized YouTube watching, faster post display
 - 2026-12-25 — Post menu, room-number direct entry only, sized-text wrapping
 - 2026-12-24 — Music posting, rich-text editor, offline attachment queue
 - 2026-12-22 — Pinned posts, lightweight/offline mode
@@ -39,4 +52,4 @@ The application source code itself is not published here.
 - 2026-12-18 — Room numbers, admin login/commands, ID transfer, moderators
 - 2026-12-16 — Room search sorting
 
-See the documentation page for the full changelog and API summary.
+See the portfolio page for the full development log and API summary.
